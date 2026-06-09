@@ -27,6 +27,11 @@ const polyfillBanner = `
   if (typeof globalThis.document === "undefined") {
     globalThis.document = _parseHTML("<!DOCTYPE html><html><head></head><body></body></html>").document;
   }
+  // Node < 21 has no global navigator; sanitizeFileName reads navigator.platform.
+  if (typeof globalThis.navigator === "undefined") {
+    var p = process.platform === "win32" ? "Win32" : process.platform === "darwin" ? "MacIntel" : "Linux";
+    globalThis.navigator = { platform: p };
+  }
 })();
 `.trim();
 
